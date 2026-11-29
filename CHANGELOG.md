@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org/): major.minor.patch. `python3 tools/release.py patch|minor|major` sets the next one and adds its heading here.
 
+## 1.8.1
+
+- The question card (and every other panel) is centred again on phones: once spun, the wheel's corners stuck out of the screen, the phone widened the page and the card ended up shifted right, cut off on the right edge.
+- No more zooming with two fingers (or a double tap) in the game, so a shared phone or tablet stays at the right size.
+
 ## 1.8.0
 
 - ✈️ Truly offline: on the first visit the whole game is saved on the device (page, styles, scripts, icons and every question file, even the ones behind an option), and after that it opens and plays without internet, installed on the home screen or not.

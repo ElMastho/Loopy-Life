@@ -108,3 +108,6 @@ async function boot() {
 boot();
 // The wheel face is drawn once: draw it again when the Fredoka font has arrived.
 if (document.fonts) document.fonts.ready.then(() => { if (state && state.mode === "wheel" && $("#wheel")) drawWheel(); });
+// No zooming in the game (Thomas, 1.8.1): two fingers on a shared phone or tablet zoomed the whole page.
+// The viewport meta blocks it on Android; iPhone ignores that, so its pinch gestures are cancelled here.
+for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
