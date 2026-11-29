@@ -97,6 +97,20 @@ for (const [game, names] of [
   ["parents", ["Mum", "Dad", "Léa"]], ["debate", ["A", "B", "C", "D", "E"]], ["honor", ["Lou", "Sam", "Noa"]],
 ]) await play(phone, game, names);
 
+// A one-finger swipe scrolls the page on a touch phone (1.8.1 broke it with overflow-x: clip on <html>).
+{
+  const touch = await newPage({ width: 412, height: 892 }, { isMobile: true, hasTouch: true });
+  await setup(touch, "tree", ["Thomas", "Maya"]);
+  const cdp = await touch.context().newCDPSession(touch);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 200, y: 700 }] });
+  for (let i = 1; i <= 20; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 200, y: 700 - i * 20 }] }); await touch.waitForTimeout(16); }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await touch.waitForTimeout(400);
+  const y = await touch.evaluate(() => scrollY);
+  check(y > 100, `one finger scrolls the page on a phone (${Math.round(y)} px)`);
+  await touch.context().close();
+}
+
 // In the spotlight: the others get questions about that person, who gets their own.
 const spot = await phone.evaluate(() => {
   const out = { others: true, own: true, named: true };

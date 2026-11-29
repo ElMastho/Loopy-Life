@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org/): major.minor.patch. `python3 tools/release.py patch|minor|major` sets the next one and adds its heading here.
 
+## 1.8.2
+
+- One finger scrolls the page again on phones (1.8.1 had made it need two fingers). The card stays centred and zoom stays blocked.
+
 ## 1.8.1
 
 - The question card (and every other panel) is centred again on phones: once spun, the wheel's corners stuck out of the screen, the phone widened the page and the card ended up shifted right, cut off on the right edge.
