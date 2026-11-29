@@ -4,7 +4,8 @@ Versions follow [semantic versioning](https://semver.org/): major.minor.patch. `
 
 ## 1.8.1
 
-- 
+- The question card (and every other panel) is centred again on phones: once spun, the wheel's corners stuck out of the screen, the phone widened the page and the card ended up shifted right, cut off on the right edge.
+- No more zooming with two fingers (or a double tap) in the game, so a shared phone or tablet stays at the right size.
 
 ## 1.8.0
 
