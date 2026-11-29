@@ -30,7 +30,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; overscroll-behavior-y: none; } /* no pull-to-refresh */
-html { background: var(--bg1); }
+html { background: var(--bg1); overflow-x: clip; touch-action: manipulation; } /* nothing may widen the page on a phone */
 body {
   min-height: 100vh;
   min-height: 100dvh;
@@ -67,7 +67,8 @@ body::before {
 button { font-family: inherit; cursor: pointer; }
 .hidden, [hidden] { display: none !important; }
 
-.screen { display: none; position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+.screen { display: none; position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; overflow-x: clip; }
+/* overflow-x: clip — the spun wheel is a rotated square: its corners stuck out of the screen, the phone widened the page and every panel ended up shifted right */
 .screen.active { display: block; animation: fadeUp .5s ease both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
 

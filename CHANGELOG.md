@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org/): major.minor.patch. `python3 tools/release.py patch|minor|major` sets the next one and adds its heading here.
 
+## 1.8.1
+
+- 
+
 ## 1.8.0
 
 - ✈️ Truly offline: on the first visit the whole game is saved on the device (page, styles, scripts, icons and every question file, even the ones behind an option), and after that it opens and plays without internet, installed on the home screen or not.

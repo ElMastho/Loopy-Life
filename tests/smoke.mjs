@@ -84,6 +84,9 @@ async function play(p, game, names) {
     await p.waitForSelector("#card-overlay.hidden", { state: "attached", timeout: 5000 }).catch(() => {});
   }
   check(answered === 3, `${game}: 3 questions answered (${answered})`);
+  // The spun wheel (a rotated square) must not widen the page, or the card ends up off-centre on a phone.
+  const wide = await p.evaluate(() => ({ vw: innerWidth, doc: document.documentElement.scrollWidth }));
+  check(wide.doc <= wide.vw, `${game}: the page stays the width of the screen (${wide.doc} / ${wide.vw})`);
 }
 
 const phone = await newPage({ width: 390, height: 844 });
