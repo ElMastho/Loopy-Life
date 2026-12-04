@@ -20,9 +20,11 @@ function t(key, vars = {}) {
 const tr = (v) => (v && typeof v === "object" ? v[LANG] ?? v.en : v); // bilingual field -> current language
 const sName = (s) => tr(s.name);
 const sShort = (s) => tr(s.short) || sName(s);
-// "{name}" in a question is the person in the spotlight (the 🎂 game).
+// "{name}" in a question is the person in the spotlight (the 🎂 game);
+// "{since}" is how long it has been (the ⏳ game).
 const qText = (q) => {
-  const s = tr(q.text);
+  let s = tr(q.text);
+  if (s.includes("{since}")) s = s.split("{since}").join(t("since_" + (state && SINCE.includes(state.since) ? state.since : "last")));
   if (!s.includes("{name}")) return s;
   const star = state && gameOf(state) === "honor" ? state.players[state.star] : "";
   return s.split("{name}").join(star || t("theStar"));

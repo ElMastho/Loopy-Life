@@ -94,7 +94,7 @@ for (const [game, names] of [
   ["wheel", ["Thomas", "Maya"]], ["tree", ["Thomas", "Maya"]], ["bluff", ["A", "B", "C"]],
   ["duel", ["A", "B", "C"]], ["bet", ["A", "B", "C"]], ["date", ["Thomas", "Maya"]],
   ["couple", ["Thomas", "Maya"]], ["car", ["A", "B", "C"]], ["speed", ["A", "B"]], ["coffee", ["A", "B", "C", "D"]],
-  ["parents", ["Mum", "Dad", "Léa"]], ["debate", ["A", "B", "C", "D", "E"]], ["honor", ["Lou", "Sam", "Noa"]],
+  ["parents", ["Mum", "Dad", "Léa"]], ["catchup", ["Thomas", "Max"]], ["debate", ["A", "B", "C", "D", "E"]], ["honor", ["Lou", "Sam", "Noa"]],
 ]) await play(phone, game, names);
 
 // A one-finger swipe scrolls the page on a touch phone (1.8.1 broke it with overflow-x: clip on <html>).
@@ -142,6 +142,19 @@ const fam = await phone.evaluate(() => {
   return { ok, parents: state.parents.join(",") };
 });
 check(fam.parents === "0,1" && fam.ok, `parents & kids: the child asks, a parent answers (${fam.parents})`);
+
+// It's been a while: the wheel goes through the catch-up chapters, and "{since}" follows the setting.
+await setupOnly(phone, "catchup", ["Thomas", "Max"]);
+check(await phone.isVisible("#since-panel") && !(await phone.isVisible("#subjects-panel")), "catch-up: how long it has been, no subject list");
+await phone.click('#since-choice [data-since="1y"]'); await phone.waitForTimeout(100);
+await phone.click("#start-btn"); await phone.waitForTimeout(250);
+if (await phone.isVisible("#suggest-overlay")) await phone.click("#suggest-go");
+await phone.waitForTimeout(300);
+const cu = await phone.evaluate(() => {
+  const q = DB.catchup.find((x) => x.text.en.includes("{since}"));
+  return { since: state.since, wheel: wheelIds().every((id) => CATCHUP_CHAPTERS.includes(id)), text: qText(q) };
+});
+check(cu.since === "1y" && cu.wheel && !cu.text.includes("{since}") && /this past year|depuis un an/.test(cu.text), `catch-up: chapters on the wheel, "{since}" filled in (${cu.text})`);
 
 // Debate: everyday debates only, until the whole group agrees to society or politics.
 await setup(phone, "debate", ["A", "B", "C"]);
