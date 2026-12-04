@@ -194,6 +194,7 @@ function loadStoryFile(file) {
     st.mode = ["tree", "speed", "team"].includes(st.mode) ? st.mode : "wheel";
     st.game = ALL_GAMES.includes(st.game) ? st.game : st.mode;
     if (st.game === "honor" && !(st.star >= 0)) st.star = 0;
+    if (st.game === "catchup" && !SINCE.includes(st.since)) st.since = "last";
     st.badges = Array.isArray(st.badges) ? st.badges : [];
     st.startedAt = st.startedAt || Date.now();
     st.id = st.id || newId();

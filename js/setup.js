@@ -7,6 +7,7 @@
 /* ------------------------------------------------------------------ */
 let setupDepth = "mixed";
 let setupTimer = 15;
+let setupSince = "last"; // ⏳ how long it has been
 let setupGame = null;
 let setupTeamTimer = 0;
 
@@ -40,6 +41,7 @@ const GAME_FIT = {
   honor: { min: 3, best: [4, 12], why: "minThree" },
   debate: { min: 2, best: [5, 99] },
   parents: { min: 2, best: [3, 8] },
+  catchup: { min: 2, best: [2, 4] },
 };
 const gameAllowed = (g, n) => n >= GAME_FIT[g].min && n <= (GAME_FIT[g].max || 99);
 const gameBest = (g, n) => n >= GAME_FIT[g].best[0] && n <= GAME_FIT[g].best[1];
@@ -107,7 +109,8 @@ function renderChosenGame() {
   const debate = setupGame === "debate";
   $("#debate-panel").hidden = !debate;
   $("#debate-heavy").hidden = family; // not with children
-  if (debate) { $("#subjects-panel").hidden = true; $("#depth-panel").hidden = true; } else $("#subjects-panel").hidden = setupGame === "parents";
+  if (debate) { $("#subjects-panel").hidden = true; $("#depth-panel").hidden = true; } else $("#subjects-panel").hidden = setupGame === "parents" || setupGame === "catchup";
+  $("#since-panel").hidden = setupGame !== "catchup";
   $("#parents-panel").hidden = setupGame !== "parents";
   if (setupGame === "parents") renderParentsChoice();
   if (setupGame === "honor") renderStarChoice();
@@ -286,6 +289,12 @@ function initSetup() {
     b.addEventListener("click", () => {
       setupTeamTimer = Number(b.dataset.time);
       $$("#team-timer-choice button").forEach((x) => x.classList.toggle("on", x === b));
+    })
+  );
+  $$("#since-choice button").forEach((b) =>
+    b.addEventListener("click", () => {
+      setupSince = b.dataset.since;
+      $$("#since-choice button").forEach((x) => x.classList.toggle("on", x === b));
     })
   );
   $$("#timer-choice button").forEach((b) =>

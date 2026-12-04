@@ -15,6 +15,13 @@ function wheelIds() {
     if (state.dareMode) ids.push("__dare");
     return ids;
   }
+  if (gameOf(state) === "catchup") {
+    // the chapters of a catch-up, twice around
+    const ids = [...CATCHUP_CHAPTERS, ...CATCHUP_CHAPTERS];
+    if (state.whoMode) ids.splice(8, 0, "__who");
+    if (state.dareMode) ids.push("__dare");
+    return ids;
+  }
   if (gameOf(state) === "debate") {
     // everyday debates, with society and politics segments only when the group turned them on
     const ids = [];
