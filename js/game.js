@@ -31,6 +31,7 @@ function newGame(players, subjects, depth, game) {
     family: !FAMILY_GAMES_OFF.includes(game) && $("#family-mode").checked,
     driver: game === "car" ? setupDriver : -1,
     star: game === "honor" ? Math.min(setupStar, players.length - 1) : -1,
+    since: game === "catchup" ? setupSince : "",
     parents: game === "parents" ? [...setupParents].filter((i) => i < players.length).sort() : [],
     society: game === "debate" && !$("#family-mode").checked && $("#society-mode").checked,
     politics: game === "debate" && !$("#family-mode").checked && $("#politics-mode").checked,

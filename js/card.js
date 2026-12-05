@@ -59,6 +59,7 @@ function fillCard() {
     $("#q-for").innerHTML = esc(t("debateFor", { name: "\u0000" })).replace("\u0000", who);
     const step = $("#guess-step"); step.hidden = false; step.textContent = t("debateStep");
   }
+  if (!kind && g === "catchup" && !state.guessMode) { const step = $("#guess-step"); step.hidden = false; step.textContent = t("catchupStep"); }
   if (!kind && g === "date" && !state.guessMode) { const step = $("#guess-step"); step.hidden = false; step.textContent = t("dateStep"); }
   $("#pass-label").textContent = kind ? t("another") : joker ? t("joker") : t("pass");
   $("#passes-wrap").hidden = true; // passing is free in every game
