@@ -104,7 +104,7 @@ async function makeStoryImage() {
     ctx.textAlign = "center";
   }
   ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = F(500, 26);
-  ctx.fillText("elmastho.github.io/Loopy-Life", W / 2, H - 28);
+  ctx.fillText("elmastho.github.io/Loopy-Life-The-Game", W / 2, H - 28);
   return new Promise((resolve) => c.toBlob(resolve, "image/png"));
 }
 
