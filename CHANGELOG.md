@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org/): major.minor.patch. `python3 tools/release.py patch|minor|major` sets the next one and adds its heading here.
 
+## 1.9.1
+
+- The game moves to its own address: https://elmastho.github.io/Loopy-Life-The-Game/ (the repository is now Loopy-Life-The-Game). Share image, link preview and README point there. Stories saved on a device stay (same site).
+
 ## 1.9.0
 
 - ⏳ New game, It's been a while (from 2, best for 2 to 4): for friends who haven't seen each other in a long time. Pick how long it has been (since last time, 6 months, 1 year, 2 years, 5 years and more) and the questions adapt ("What has changed most in your life this past year?"). The wheel goes through the chapters of a catch-up: 📰 the big news, 🏠 everyday life, 💼 work and projects, 💞 your people, 🎢 ups and downs, ✨ what's new, 🔭 what's next, 🤝 us. 65 questions; each one is for everybody (🔁 answered too).
